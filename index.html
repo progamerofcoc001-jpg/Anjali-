@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>I Love You Anjali Rain Effect</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: black;
+      overflow: hidden;
+      height: 100vh;
+      color: #ff4da6;
+      font-family: monospace;
+    }
+
+    .falling {
+      position: absolute;
+      top: -50px;
+      font-size: 2rem;
+      font-weight: bold;
+      text-shadow: 0 0 10px #ff4da6, 0 0 20px #ff1a75, 0 0 40px #ff3399;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <script>
+    const text = "I Love You Anjali 💖";
+    function createLetter() {
+      const letter = document.createElement("div");
+      letter.classList.add("falling");
+      letter.innerText = text[Math.floor(Math.random() * text.length)];
+      letter.style.left = Math.random() * window.innerWidth + "px";
+      letter.style.animationDuration = (2 + Math.random() * 3) + "s";
+      document.body.appendChild(letter);
+
+      setTimeout(() => {
+        letter.remove();
+      }, 5000);
+    }
+
+    setInterval(createLetter, 100);
+  </script>
+</body>
+</html>
